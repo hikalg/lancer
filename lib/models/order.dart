@@ -10,7 +10,7 @@ class OrderItem {
   double pricePerUnit;
   double itemTotal;
 
-  double computeItemTotal() => (pricePerUnit * itemQuantity);
+  double get computeItemTotal => (pricePerUnit * itemQuantity);
 
   OrderItem({
     required this.productCode,
@@ -18,7 +18,7 @@ class OrderItem {
     this.pricePerUnit = 0,
     this.itemTotal = 0,
   }) {
-    itemTotal = computeItemTotal();
+    itemTotal = computeItemTotal;
   }
 
   double get getItemTotal => itemTotal;
