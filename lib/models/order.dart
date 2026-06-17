@@ -1,27 +1,21 @@
-import 'package:uuid/uuid.dart';
+import 'package:lancer/misc.dart';
 
-final uuid = Uuid();
+// final uuid = Uuid();
 
 // class for each subitem
 
 class OrderItem {
   final String productCode;
   final double itemQuantity;
-  double pricePerUnit;
-  double itemTotal;
+  final double pricePerUnit;
 
-  double get computeItemTotal => (pricePerUnit * itemQuantity);
+  double get itemTotal => (pricePerUnit * itemQuantity);
 
   OrderItem({
     required this.productCode,
     required this.itemQuantity,
-    this.pricePerUnit = 0,
-    this.itemTotal = 0,
-  }) {
-    itemTotal = computeItemTotal;
-  }
-
-  double get getItemTotal => itemTotal;
+    required this.pricePerUnit,
+  });
   // TODO: Methods for item total
 }
 
@@ -29,26 +23,37 @@ class Order {
   final String orderUuid;
   final String customerId;
   List<OrderItem> orderItems;
-  double grandTotal;
 
-  double computeGrandTotal() {
+  double get computeGrandTotal {
     double total = 0;
     for (OrderItem orderItem in orderItems) {
-      total += orderItem.getItemTotal;
+      total += orderItem.itemTotal;
     }
     return total;
   }
 
-  Order({required this.customerId})
-    : orderUuid = uuid.v4(),
-      orderItems = [],
-      grandTotal = 0 {
-    grandTotal = computeGrandTotal();
-  }
+  Order({required this.customerId}) : orderUuid = getRandomString(10), orderItems = [];
+
+  Order.withItems({required this.customerId, required this.orderItems})
+    : orderUuid = getRandomString(10);
 
   void addOrderItem(OrderItem orderItem, [int priceCode = 0]) {
     orderItems.add(orderItem);
-    
+
     // TODO: Search database for item, apply price code based on customer
+  }
+
+  void addOrderItemManual(
+    String productCode,
+    double itemQuantity,
+    double pricePerUnit,
+  ) {
+    orderItems.add(
+      OrderItem(
+        productCode: productCode,
+        itemQuantity: itemQuantity,
+        pricePerUnit: pricePerUnit,
+      ),
+    );
   }
 }

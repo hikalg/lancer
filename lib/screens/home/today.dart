@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:lancer/screens/widgets/overview_card.dart';
+import 'package:lancer/screens/widgets/datacards.dart';
 
 class TodayView extends StatefulWidget {
   const TodayView({super.key});
@@ -15,6 +17,28 @@ class TodayViewState extends State<TodayView> {
       title: Text("Today"),
       forceMaterialTransparency: true,
     ),
-    body: Text("Today View Placeholder"),
+    body: Padding(
+      padding: EdgeInsetsGeometry.symmetric(horizontal: 10, vertical: 10),
+      child: Column(
+        children: [
+          // placeholder for active order
+          Row(children: [Expanded(child: DatacardSmall())]),
+          Row(children: [Expanded(child: DatacardSuperSmallButton())]),
+          Row(
+            children: [
+              Expanded(
+                child: DatacardSuperSmallBigtext(
+                  heading: "Test Heading",
+                  subheading: "Test Subheading",
+                  bigText: "A\$1000.00",
+                ),
+              ),
+            ],
+          ),
+          // placeholder for day overview
+          Row(children: [Expanded(child: OverviewCard())]),
+        ],
+      ),
+    ),
   );
 }
