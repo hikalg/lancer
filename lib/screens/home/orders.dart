@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:fieldflow/screens/widgets/datacards.dart';
+import 'package:fieldflow/models/order.dart';
+import 'package:fieldflow/screens/widgets/lists.dart';
 
 class OrdersView extends StatefulWidget {
   const OrdersView({super.key});
@@ -28,11 +29,12 @@ class CompletedOrdersView extends StatefulWidget {
   @override
   State<StatefulWidget> createState() => CompletedOrdersViewState();
 }
+
 class OrdersViewState extends State<OrdersView> {
   @override
   Widget build(BuildContext context) => DefaultTabController(
     length: 3,
-    initialIndex: 1,
+    initialIndex: 0,
     child: Scaffold(
       appBar: AppBar(
         leading: Icon(Icons.shopping_basket),
@@ -47,7 +49,11 @@ class OrdersViewState extends State<OrdersView> {
         ),
       ),
       body: const TabBarView(
-        children: [ActiveOrdersView(), UpcomingOrdersView(), CompletedOrdersView()],
+        children: [
+          ActiveOrdersView(),
+          UpcomingOrdersView(),
+          CompletedOrdersView(),
+        ],
       ),
     ),
   );
@@ -104,6 +110,8 @@ class UpcomingOrdersViewState extends State<StatefulWidget> {
 }
 
 class CompletedOrdersViewState extends State<StatefulWidget> {
+  List<Order> allOrders = [Order(customerId: "1000")];
+
   @override
   Widget build(BuildContext context) => Column(
     mainAxisSize: .min,
@@ -124,6 +132,8 @@ class CompletedOrdersViewState extends State<StatefulWidget> {
           ),
         ],
       ),
+
+      Expanded(child: OrderList(allOrders: allOrders)),
     ],
   );
 }
