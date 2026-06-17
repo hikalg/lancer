@@ -1,20 +1,66 @@
 import 'package:flutter/material.dart';
+import 'package:fieldflow/screens/widgets/datacards.dart';
 
 class OrdersView extends StatefulWidget {
   const OrdersView({super.key});
 
   @override
-  State<OrdersView> createState() => TodayViewState();
+  State<OrdersView> createState() => OrdersViewState();
 }
 
-class TodayViewState extends State<OrdersView> {
+class ActiveOrdersView extends StatefulWidget {
+  const ActiveOrdersView({super.key});
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      leading: Icon(Icons.sell),
-      title: Text("Orders"),
-      forceMaterialTransparency: true,
+  State<StatefulWidget> createState() => ActiveOrdersViewState();
+}
+
+class OrdersViewState extends State<OrdersView> {
+  @override
+  Widget build(BuildContext context) => DefaultTabController(
+    length: 3,
+    initialIndex: 1,
+    child: Scaffold(
+      appBar: AppBar(
+        leading: Icon(Icons.shopping_basket),
+        title: Text("Orders"),
+        bottom: TabBar(
+          dividerColor: Colors.transparent,
+          tabs: [
+            Tab(text: "Active"),
+            Tab(text: "Upcoming"),
+            Tab(text: "Completed"),
+          ],
+        ),
+      ),
+      body: const TabBarView(
+        children: [ActiveOrdersView(), Text("Omega"), Text("Ultimate")],
+      ),
     ),
-    body: Text("Order"),
+  );
+}
+
+class ActiveOrdersViewState extends State<StatefulWidget> {
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: .min,
+    children: [
+      Row(
+        mainAxisAlignment: .end,
+        children: [
+          TextButton.icon(
+            onPressed: () {},
+            label: Text("Sort"),
+            icon: Icon(Icons.sort),
+          ),
+
+          TextButton.icon(
+            onPressed: () {},
+            label: Text("Filter"),
+            icon: Icon(Icons.filter_alt),
+          ),
+        ],
+      ),
+    ],
   );
 }
