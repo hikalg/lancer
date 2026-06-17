@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:fieldflow/screens/home/today.dart';
-import 'package:fieldflow/screens/home/orders.dart';
-import 'package:fieldflow/screens/home/inventory.dart';
-import 'package:fieldflow/screens/home/analytics.dart';
-import 'package:fieldflow/screens/home/account.dart';
+import 'package:lancer/screens/home/today.dart';
+import 'package:lancer/screens/home/orders.dart';
+import 'package:lancer/screens/home/inventory.dart';
+import 'package:lancer/screens/home/analytics.dart';
+import 'package:lancer/screens/home/account.dart';
 
 final List<Widget> homeViews = [
   TodayView(),

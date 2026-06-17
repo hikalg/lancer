@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:fieldflow/models/order.dart';
-import 'package:fieldflow/screens/widgets/lists.dart';
+import 'package:lancer/models/order.dart';
+import 'package:lancer/screens/widgets/lists.dart';
 
 class OrdersView extends StatefulWidget {
   const OrdersView({super.key});

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:fieldflow/screens/widgets/overview_card.dart';
-import 'package:fieldflow/screens/widgets/datacards.dart';
+import 'package:lancer/screens/widgets/overview_card.dart';
+import 'package:lancer/screens/widgets/datacards.dart';
 
 class TodayView extends StatefulWidget {
   const TodayView({super.key});
