@@ -7,16 +7,25 @@ final uuid = Uuid();
 class OrderItem {
   final String productCode;
   final double itemQuantity;
-  double pricePerUnit;
-  double itemTotal;
+  final double pricePerUnit;
+  late double itemTotal;
 
   double computeItemTotal() => (pricePerUnit * itemQuantity);
 
+  // OrderItem({
+  //   required this.productCode,
+  //   required this.itemQuantity,
+  //   [
+  //     this.pricePerUnit = 0,
+  //   ]
+  // }) {
+  //   itemTotal = computeItemTotal();
+  // }
+
   OrderItem({
     required this.productCode,
-    required this.itemQuantity,
-    this.pricePerUnit = 0,
-    this.itemTotal = 0,
+    required this.itemQuantity, 
+    required this.pricePerUnit,
   }) {
     itemTotal = computeItemTotal();
   }
@@ -29,7 +38,7 @@ class Order {
   final String orderUuid;
   final String customerId;
   List<OrderItem> orderItems;
-  double grandTotal;
+  late double grandTotal;
 
   double computeGrandTotal() {
     double total = 0;
@@ -41,8 +50,7 @@ class Order {
 
   Order({required this.customerId})
     : orderUuid = uuid.v4(),
-      orderItems = [],
-      grandTotal = 0 {
+      orderItems = [] {
     grandTotal = computeGrandTotal();
   }
 
@@ -50,5 +58,10 @@ class Order {
     orderItems.add(orderItem);
     
     // TODO: Search database for item, apply price code based on customer
+  }
+
+  void addOrderItemManual(String productCode, double itemQuantity, double pricePerUnit) {
+    orderItems.add(OrderItem(productCode: productCode, itemQuantity: itemQuantity, pricePerUnit: pricePerUnit));
+    grandTotal = computeGrandTotal();
   }
 }

@@ -168,9 +168,11 @@ class DatacardSuperSmallBigtextState extends State<DatacardSuperSmallBigtext> {
                   children: [
                     Text(
                       heading,
+                      overflow: .ellipsis,
+                      maxLines: 1,
                       style: TextStyle(fontWeight: FontWeight(1000)),
                     ),
-                    Text(subheading),
+                    Text(subheading, overflow: .ellipsis, maxLines: 1),
                   ],
                 ),
 
