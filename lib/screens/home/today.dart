@@ -24,7 +24,17 @@ class TodayViewState extends State<TodayView> {
           // placeholder for active order
           Row(children: [Expanded(child: DatacardSmall())]),
           Row(children: [Expanded(child: DatacardSuperSmallButton())]),
-          Row(children: [Expanded(child: DatacardSuperSmallBigtext())]),
+          Row(
+            children: [
+              Expanded(
+                child: DatacardSuperSmallBigtext(
+                  heading: "Test Heading",
+                  subheading: "Test Subheading",
+                  bigText: "A\$1000.00",
+                ),
+              ),
+            ],
+          ),
           // placeholder for day overview
           Row(children: [Expanded(child: OverviewCard())]),
         ],

@@ -15,6 +15,19 @@ class ActiveOrdersView extends StatefulWidget {
   State<StatefulWidget> createState() => ActiveOrdersViewState();
 }
 
+class UpcomingOrdersView extends StatefulWidget {
+  const UpcomingOrdersView({super.key});
+
+  @override
+  State<StatefulWidget> createState() => UpcomingOrdersViewState();
+}
+
+class CompletedOrdersView extends StatefulWidget {
+  const CompletedOrdersView({super.key});
+
+  @override
+  State<StatefulWidget> createState() => CompletedOrdersViewState();
+}
 class OrdersViewState extends State<OrdersView> {
   @override
   Widget build(BuildContext context) => DefaultTabController(
@@ -34,13 +47,63 @@ class OrdersViewState extends State<OrdersView> {
         ),
       ),
       body: const TabBarView(
-        children: [ActiveOrdersView(), Text("Omega"), Text("Ultimate")],
+        children: [ActiveOrdersView(), UpcomingOrdersView(), CompletedOrdersView()],
       ),
     ),
   );
 }
 
 class ActiveOrdersViewState extends State<StatefulWidget> {
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: .min,
+    children: [
+      Row(
+        mainAxisAlignment: .end,
+        children: [
+          TextButton.icon(
+            onPressed: () {},
+            label: Text("Sort"),
+            icon: Icon(Icons.sort),
+          ),
+
+          TextButton.icon(
+            onPressed: () {},
+            label: Text("Filter"),
+            icon: Icon(Icons.filter_alt),
+          ),
+        ],
+      ),
+    ],
+  );
+}
+
+class UpcomingOrdersViewState extends State<StatefulWidget> {
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: .min,
+    children: [
+      Row(
+        mainAxisAlignment: .end,
+        children: [
+          TextButton.icon(
+            onPressed: () {},
+            label: Text("Sort"),
+            icon: Icon(Icons.sort),
+          ),
+
+          TextButton.icon(
+            onPressed: () {},
+            label: Text("Filter"),
+            icon: Icon(Icons.filter_alt),
+          ),
+        ],
+      ),
+    ],
+  );
+}
+
+class CompletedOrdersViewState extends State<StatefulWidget> {
   @override
   Widget build(BuildContext context) => Column(
     mainAxisSize: .min,

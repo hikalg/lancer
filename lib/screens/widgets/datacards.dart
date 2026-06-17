@@ -15,10 +15,14 @@ class DatacardSuperSmallButton extends StatefulWidget {
 }
 
 class DatacardSuperSmallBigtext extends StatefulWidget {
-  const DatacardSuperSmallBigtext({super.key});
+  final String heading;
+  final String subheading;
+  final String bigText;
+
+  const DatacardSuperSmallBigtext({super.key, required this.heading, required this.subheading, required this.bigText});
 
   @override
-  State<StatefulWidget> createState() => DatacardSuperSmallBigtextState();
+  State<DatacardSuperSmallBigtext> createState() => DatacardSuperSmallBigtextState();
 }
 
 class DatacardSmallState extends State<DatacardSmall> {
@@ -134,7 +138,20 @@ class DatacardSuperSmallButtonState extends State<StatefulWidget> {
   );
 }
 
-class DatacardSuperSmallBigtextState extends State<StatefulWidget> {
+class DatacardSuperSmallBigtextState extends State<DatacardSuperSmallBigtext> {
+  
+  late String heading;
+  late String subheading;
+  late String bigText;
+
+  @override void initState() {
+    // TODO: implement initState
+    super.initState();
+    heading = widget.heading;
+    subheading = widget.subheading;
+    bigText = widget.bigText;
+  }
+
   @override
   Widget build(BuildContext context) => Card(
     child: InkWell(
@@ -150,17 +167,17 @@ class DatacardSuperSmallBigtextState extends State<StatefulWidget> {
                   crossAxisAlignment: .start,
                   children: [
                     Text(
-                      "Some Random Delivery Point",
+                      heading,
                       style: TextStyle(fontWeight: FontWeight(1000)),
                     ),
-                    Text("01/01/2000, F571010"),
+                    Text(subheading),
                   ],
                 ),
 
                 const Spacer(),
                 Padding(
                   padding: .symmetric(horizontal: 5),
-                  child: Text("\$300.00", style: TextStyle(fontSize: 20)),
+                  child: Text(bigText, style: TextStyle(fontSize: 20)),
                 ),
                 Padding(
                   padding: .symmetric(horizontal: 5),
