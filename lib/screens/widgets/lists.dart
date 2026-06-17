@@ -34,7 +34,7 @@ class OrderListItemState extends State<OrderListItem> {
   Widget build(BuildContext context) => DatacardSuperSmallBigtext(
     heading: singleOrder.customerId,
     subheading: singleOrder.orderUuid,
-    bigText: "\$${singleOrder.grandTotal}",
+    bigText: "\$${singleOrder.computeGrandTotal.toStringAsFixed(2)}",
   );
 }
 

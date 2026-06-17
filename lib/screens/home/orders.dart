@@ -19,10 +19,23 @@ class ActiveOrdersView extends StatefulWidget {
 }
 
 class OrdersViewState extends State<OrdersView> {
+  var activeOrders = [
+    Order.withItems(
+      customerId: "1000",
+      orderItems: [
+        OrderItem(productCode: "1000", itemQuantity: 6.7, pricePerUnit: 67),
+        OrderItem(productCode: "1001", itemQuantity: 6.8, pricePerUnit: 68),
+      ],
+    ),
+    Order.withItems(
+      customerId: "1001",
+      orderItems: [
+        OrderItem(productCode: "1000", itemQuantity: 6.8, pricePerUnit: 69),
+        OrderItem(productCode: "1001", itemQuantity: 7, pricePerUnit: 7),
+      ],
+    ),
+  ];
 
-  var activeOrders = [Order(customerId: "1000")];
-  
-    
   @override
   Widget build(BuildContext context) => DefaultTabController(
     length: 3,
@@ -58,8 +71,8 @@ class OrdersViewState extends State<OrdersView> {
               child: FloatingActionButton.extended(
                 backgroundColor: Color.fromARGB(255, 103, 80, 164),
                 onPressed: () {},
-                label: Text("Add", style: TextStyle(color: Colors.white),),
-                icon: Icon(Icons.add, color: Colors.white,),
+                label: Text("Add", style: TextStyle(color: Colors.white)),
+                icon: Icon(Icons.add, color: Colors.white),
                 heroTag: "addOrder",
               ),
             ),
