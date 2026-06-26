@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:lancer/misc.dart';
-// import 'package:lancer/screens/widgets/datacards.dart';
 
 class OverviewCard extends StatefulWidget {
   const OverviewCard({super.key});
@@ -24,6 +23,7 @@ class OverviewCardState extends State<OverviewCard> {
                 "${getTimeGreeting(DateTime.now())}, Everest",
                 style: TextStyle(fontSize: 30, fontWeight: FontWeight(1000)),
               ),
+
             ],
           ),
 
@@ -33,7 +33,6 @@ class OverviewCardState extends State<OverviewCard> {
             child: Column(
               mainAxisSize: .min,
               mainAxisAlignment: .start,
-              // mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Row(
                   children: [
@@ -57,17 +56,6 @@ class OverviewCardState extends State<OverviewCard> {
               ],
             ),
           ),
-
-          // Padding(
-          //   padding: .symmetric(vertical: 5, horizontal: 5),
-          //   child: Column(
-          //     mainAxisSize: .min,
-          //     children: [
-          //       Row(children: [Text("Active order")]),
-          //       const DatacardSmall(),
-          //     ],
-          //   ),
-          // ),
         ],
       ),
     ),
