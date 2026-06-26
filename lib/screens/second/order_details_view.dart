@@ -16,19 +16,73 @@ class OrderSummaryCard extends StatefulWidget {
 
 class OrderBillingCard extends StatefulWidget {
   const OrderBillingCard({super.key});
-  
+
   @override
   State<OrderBillingCard> createState() => OrderBillingCardState();
+}
+
+class OrderTimeCard extends StatefulWidget {
+  const OrderTimeCard({super.key});
+
+  @override
+  State<OrderTimeCard> createState() => OrderTimeCardState();
 }
 
 class OrderDetailsViewState extends State<OrderDetailsView> {
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text("Order {}")),
+    appBar: AppBar(
+      title: Text("Order {}"),
+      actions: [
+        IconButton(onPressed: () {}, icon: Icon(Icons.edit)),
+        IconButton(onPressed: () {}, icon: Icon(Icons.delete)),
+      ],
+    ),
     body: Padding(
       padding: .symmetric(horizontal: 10, vertical: 10),
-      child: Column(children: [const OrderSummaryCard()]),
+      child: Column(
+        children: [
+          const OrderTimeCard(),
+          const OrderSummaryCard(),
+          Row(children: [Text("Test")]),
+        ],
+      ),
     ),
+    floatingActionButton: Wrap(
+      children: [
+        Padding(
+          padding: .symmetric(horizontal: 10),
+          child: FloatingActionButton.extended(
+            onPressed: () {},
+            label: Text("Order Actions"),
+            icon: Icon(Icons.ios_share),
+            heroTag: "exportInvoice",
+          ),
+        ),
+
+        Padding(
+          padding: .symmetric(horizontal: 10),
+          child: FloatingActionButton.extended(
+            onPressed: () {},
+            backgroundColor: Color.fromARGB(255, 103, 80, 164),
+            icon: Icon(Icons.check, color: Colors.white),
+            label: Text("Mark Complete", style: TextStyle(color: Colors.white)),
+            heroTag: "markComplete",
+          ),
+        ),
+
+        Padding(
+          padding: .symmetric(horizontal: 10),
+          child: FloatingActionButton.extended(
+            onPressed: () {},
+            icon: Icon(Icons.add),
+            label: Text("Quick Add"),
+            heroTag: "quickAdd",
+          ),
+        ),
+      ],
+    ),
+    floatingActionButtonLocation: .centerFloat,
   );
 }
 
@@ -42,13 +96,12 @@ class OrderSummaryCardState extends State<OrderSummaryCard> {
           mainAxisAlignment: .center,
           mainAxisSize: .min,
           children: [
-            Text(
-              "Order {orderId} - {dateTime}",
-              style: TextStyle(color: Colors.grey),
+            Wrap(
+              children: [Chip(label: Text("QDE108X"), avatar: Icon(Icons.confirmation_num),)],
             ),
             Text(
               "\$1000.00",
-              style: TextStyle(fontSize: 25, fontWeight: FontWeight(1000)),
+              style: TextStyle(fontSize: 45, fontWeight: FontWeight(600)),
             ),
             // Expanded(child: OrderBillingCard())
           ],
@@ -60,16 +113,68 @@ class OrderSummaryCardState extends State<OrderSummaryCard> {
 
 class OrderBillingCardState extends State<OrderBillingCard> {
   @override
-  Widget build(BuildContext context) => Expanded(child: Column(
-    children: [
-      Card(
-        child: Text("Donald"),
+  Widget build(BuildContext context) => Expanded(
+    child: Column(
+      children: [
+        Card(child: Text("Donald")),
+        Card(child: Text("Trump")),
+      ],
+    ),
+  );
+}
+
+class OrderTimeCardState extends State<OrderTimeCard> {
+  @override
+  Widget build(BuildContext context) => Card(
+    surfaceTintColor: Colors.red,
+    child: Padding(
+      padding: .symmetric(horizontal: 10, vertical: 10),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Icon(Icons.access_time_filled, size: 18),
+              Padding(
+                padding: .symmetric(horizontal: 5),
+                child: Text(
+                  "COMPLETE ORDER WITHIN",
+                  style: TextStyle(
+                    fontSize: 18,
+                    letterSpacing: 1.25,
+                    fontWeight: FontWeight(750),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Row(
+            children: [
+              Text(
+                "45 mins 12 seconds",
+                style: TextStyle(fontSize: 25, fontWeight: FontWeight(750)),
+              ),
+            ],
+          ),
+
+          Row(
+            mainAxisAlignment: .end,
+            children: [
+              TextButton.icon(
+                onPressed: () {},
+                label: const Text("EXTEND ORDER"),
+                icon: Icon(Icons.more_time),
+              ),
+              TextButton.icon(
+                onPressed: () {},
+                label: const Text("DELAY ORDER"),
+                icon: Icon(Icons.warning),
+              ),
+            ],
+          ),
+        ],
       ),
-      Card(
-        child: Text("Trump"),
-      )
-    ],
-  ));
+    ),
+  );
 }
 
 void main() => runApp(MaterialApp(home: const OrderDetailsView()));

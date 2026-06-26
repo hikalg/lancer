@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lancer/screens/second/order_details_view.dart';
 
 class DatacardSmall extends StatefulWidget {
   const DatacardSmall({super.key});
@@ -155,10 +156,10 @@ class DatacardSuperSmallBigtextState extends State<DatacardSuperSmallBigtext> {
   @override
   Widget build(BuildContext context) => Card(
     child: InkWell(
-      onTap: () {},
+      onTap: () {Navigator.of(context).push(MaterialPageRoute(builder: (context) => const OrderDetailsView()));},
       borderRadius: BorderRadius.all(Radius.circular(10)),
       child: Padding(
-        padding: .symmetric(horizontal: 10, vertical: 10),
+        padding: .symmetric(horizontal:15, vertical: 15),
         child: Column(
           children: [
             Row(

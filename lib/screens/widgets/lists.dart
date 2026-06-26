@@ -49,9 +49,12 @@ class OrderListState extends State<OrderList> {
   }
 
   @override
-  Widget build(BuildContext context) => ListView.builder(
-    itemCount: allOrders.length,
-    itemBuilder: (context, index) =>
-        OrderListItem(singleOrder: allOrders[index]),
+  Widget build(BuildContext context) => Padding(
+    padding: .symmetric(horizontal: 15, vertical: 15),
+    child: ListView.builder(
+      itemCount: allOrders.length,
+      itemBuilder: (context, index) =>
+          OrderListItem(singleOrder: allOrders[index]),
+    ),
   );
 }
