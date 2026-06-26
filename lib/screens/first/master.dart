@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:lancer/screens/home/today.dart';
-import 'package:lancer/screens/home/orders.dart';
-import 'package:lancer/screens/home/inventory.dart';
-import 'package:lancer/screens/home/analytics.dart';
-import 'package:lancer/screens/home/account.dart';
+import 'package:lancer/screens/first/today.dart';
+import 'package:lancer/screens/first/orders.dart';
+import 'package:lancer/screens/first/inventory.dart';
+import 'package:lancer/screens/first/analytics.dart';
+import 'package:lancer/screens/first/account.dart';
 
 final List<Widget> homeViews = [
   TodayView(),
