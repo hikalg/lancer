@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lancer/models/order.dart';
+// import '../../../.archive/models/order.dart';
 import 'package:lancer/screens/widgets/lists.dart';
 
 class OrdersView extends StatefulWidget {
@@ -10,7 +10,7 @@ class OrdersView extends StatefulWidget {
 }
 
 class ActiveOrdersView extends StatefulWidget {
-  final List<Order> ordersList;
+  final List<Object> ordersList;
 
   const ActiveOrdersView({super.key, required this.ordersList});
 
@@ -19,22 +19,22 @@ class ActiveOrdersView extends StatefulWidget {
 }
 
 class OrdersViewState extends State<OrdersView> {
-  var activeOrders = [
-    Order.withItems(
-      customerId: "1000",
-      orderItems: [
-        OrderItem(productCode: "1000", itemQuantity: 6.7, pricePerUnit: 67),
-        OrderItem(productCode: "1001", itemQuantity: 6.8, pricePerUnit: 68),
-      ],
-    ),
-    Order.withItems(
-      customerId: "1001",
-      orderItems: [
-        OrderItem(productCode: "1000", itemQuantity: 6.8, pricePerUnit: 69),
-        OrderItem(productCode: "1001", itemQuantity: 7, pricePerUnit: 7),
-      ],
-    ),
-  ];
+  // var activeOrders = [
+  //   Order.withItems(
+  //     customerId: "1000",
+  //     orderItems: [
+  //       OrderItem(productCode: "1000", itemQuantity: 6.7, pricePerUnit: 67),
+  //       OrderItem(productCode: "1001", itemQuantity: 6.8, pricePerUnit: 68),
+  //     ],
+  //   ),
+  //   Order.withItems(
+  //     customerId: "1001",
+  //     orderItems: [
+  //       OrderItem(productCode: "1000", itemQuantity: 6.8, pricePerUnit: 69),
+  //       OrderItem(productCode: "1001", itemQuantity: 7, pricePerUnit: 7),
+  //     ],
+  //   ),
+  // ];
 
   @override
   Widget build(BuildContext context) => DefaultTabController(
@@ -55,7 +55,7 @@ class OrdersViewState extends State<OrdersView> {
       ),
       body: TabBarView(
         children: [
-          ActiveOrdersView(ordersList: activeOrders),
+          ActiveOrdersView(ordersList: []),
           ActiveOrdersView(ordersList: []),
           ActiveOrdersView(ordersList: []),
         ],
@@ -94,13 +94,13 @@ class OrdersViewState extends State<OrdersView> {
 }
 
 class ActiveOrdersViewState extends State<ActiveOrdersView> {
-  late List<Order> ordersList;
+  // late List<Order> ordersList;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    ordersList = widget.ordersList;
+    // ordersList = widget.ordersList;
   }
 
   @override
@@ -130,7 +130,7 @@ class ActiveOrdersViewState extends State<ActiveOrdersView> {
         ],
       ),
 
-      Expanded(child: OrderList(allOrders: ordersList)),
+      Expanded(child: OrderList(allOrders: [])),
     ],
   );
 }

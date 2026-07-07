@@ -1,0 +1,141 @@
+---
+id: a2b73c48-6bf3-4478-835a-b3886438ff3e
+config:
+    layout: elk
+---
+erDiagram
+
+    classDef CustomerClass fill:#
+
+    Customers only one to one or more Contacts: has
+    Customers only one to one or more Address: has
+    CustomerGroup only one to one or more Customers: has
+    Customers only one to only one Accounts: has
+    Customers only one to zero or more Orders: places
+
+    Products only one to one or more ProductPrices: has
+    Products only one to zero or more OrderItem: has
+    PriceCodes only one to one or more ProductPrices: has
+    PriceCodes only one to zero or more Customers: assigned
+    PriceCodes only one to one or more ServicePrices: has
+    Services only one to one or more ServicePrices: has
+    Services only one to zero or more ServiceItem: has
+
+    Orders only one to zero or more OrderItem: has
+    Orders only one to zero or more ServiceItem: has
+    Orders only one to one or more Payments: has
+    Payments zero or one to only one Accounts: has
+
+    Products only one to only one ProductInventory: has
+    Products only one to zero or more InventoryChange: has
+
+    Customers {
+        int id PK "autoincrement"
+        string(128) name
+    }
+
+    CustomerGroup {
+        int id PK "autoincrement"
+        string(128) name
+    }
+
+    Contacts {
+        int id PK
+        int customerId FK "customer id"
+        string name
+        string phone UK
+        string email UK "nullable"
+    }
+
+    Address {
+        int id PK
+        int customerId FK "customer id"
+        string buildingName "eg Westfield Sydney"
+        string streetAddress "eg 1 Eddy Ave"
+        string suburb "eg Sydney"
+        int(4) postcode
+        string country
+    }
+
+    Accounts {
+        int id PK
+        int customerId FK
+        double balance
+        datetime lastUpdated
+    }
+
+    Orders {
+        int id PK
+        int customerId FK
+        datetime orderDate
+        string status
+    }
+
+    OrderItem {
+        int id PK
+        int orderId FK
+        int productId FK
+        double quantity
+        double unitPrice
+    }
+
+    ServiceItem {
+        int id PK
+        int orderId FK
+        int serviceId FK
+        double unitPrice
+    }
+
+    Products {
+        int id PK
+        string name
+        string desc
+
+    }
+
+    Services {
+        int id PK
+        string name
+        string desc
+    }
+
+    PriceCodes {
+        int id PK
+        str name
+    }
+
+    ServicePrices {
+        int id PK
+        int serviceId FK
+        int priceCodeId FK
+        double price
+    }
+
+    ProductPrices {
+        int id PK
+        int productId FK
+        int priceCodeId FK
+        double price
+    }
+
+    Payments {
+        int id PK
+        int orderId FK
+        int accountId FK
+        double price
+        string status
+    }
+
+    ProductInventory {
+        int productId PK, FK
+        double count
+    }
+
+    InventoryChange {
+        int id PK
+        int productId FK
+        double quantity
+        string type
+        int referenceId
+        datetime timestamp
+    }

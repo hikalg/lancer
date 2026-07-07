@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:lancer/screens/widgets/datacards.dart';
-import 'package:lancer/models/order.dart';
+import '../../../.archive/models/order.dart';
 
 class OrderListItem extends StatefulWidget {
-  final Order singleOrder;
+  // final Order singleOrder;
 
-  const OrderListItem({super.key, required this.singleOrder});
+  // const OrderListItem({super.key, required this.singleOrder});
 
   @override
   State<OrderListItem> createState() => OrderListItemState();
